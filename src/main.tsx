@@ -56,3 +56,5 @@ return <div className="shell"><aside><div className="logo">BHU<span>–NEXA</spa
 {page==='NEXA AI'&&<section className="card"><h2>Decision-support assistant</h2><p>Advisory summaries of accessible project metadata. Never a legal or financial determination.</p><form onSubmit={ask}><label>Question<textarea name="question" required maxLength={1000} placeholder="Which projects need attention?"/></label><button disabled={demo||busy}>Ask NEXA</button></form>{demo&&<p>AI requires a configured backend.</p>}{ai&&<pre className="answer">{ai}</pre>}</section>}
 <footer>BHU-NEXA · SIH 2026 prototype · {demo?'Synthetic data only':'Access-scoped records'}</footer></main></div>}
 createRoot(document.getElementById('root')!).render(<App/>);
+
+if(import.meta.env.PROD&&'serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{/* App remains available without installation. */})})}
