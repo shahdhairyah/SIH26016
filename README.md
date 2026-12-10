@@ -1,7 +1,26 @@
-# BHU-NEXA
+# BHU-NEXA · SIH26016
 
-Smart India Hackathon 2026 — SIH26016
+Independent Smart India Hackathon prototype for end-to-end land acquisition monitoring. Not an official government service or legally approved workflow.
 
-Land acquisition and management prototype. React, TypeScript, Supabase and GIS.
+## Included in v0.1
+- React + TypeScript + Vite responsive workspace and read-only synthetic demo.
+- Supabase email/password authentication and persistent project, point parcel and case registers.
+- Project owner/editor/viewer access foundation, RLS, stage transition RPC and stage history.
+- Illustrative registers for notices, objections, awards, compensation, rehabilitation, possession, inspections, grievances and milestones.
+- Leaflet point map, scoped dashboard, CSV reports, private document upload and signed access.
+- Optional Gemini Edge Function for advisory project summaries (no legal or financial decisions).
 
-Development foundation; not an official government service. Live integrations require configuration and validation.
+## Run
+1. Use Node.js 22, run `npm install`.
+2. Create a Supabase project. Run `supabase/migrations/202612110001_core.sql` in a fresh project's SQL editor (or use Supabase CLI migrations).
+3. Copy .env.example to .env.local, set the project URL and publishable/anon key. Never put service secrets in frontend variables.
+4. Run `npm run dev` and create an account. Confirm email if required. Create a project, then add parcel and case records.
+5. Run `npm run build` before deployment. Vite output: dist.
+6. For Gemini, deploy `supabase functions deploy nexa-assistant`, configure GEMINI_API_KEY and GEMINI_MODEL via Supabase secrets. Choose an available model ID without the models/ prefix. Add rate limits and privacy review before exposing to real users.
+
+Demo mode requires no credentials and is read-only. Map tiles need internet. Use synthetic data for testing.
+
+## Access and limitations
+The initial prototype uses owner-based project scope, with editor/viewer membership provisioned by a trusted database administrator, not self-selected government roles. Stage changes are owner-only and illustrative. No actual statutory approval, bank transfer, government integration or official boundary data. Private files are stored under uploader paths. Before production, implement upload scanning, quotas, stronger audit coverage, proper jurisdiction roles, configurable legal workflows, polygon cadastral data, citizen ownership linking, R&R and finance-specific tables, offline inspection sync, notifications and multilingual accessibility. See docs/ROADMAP.md.
+
+Build, migration and live end-to-end tests must be run in a configured environment; no successful test or deployment is claimed here.
