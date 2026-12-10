@@ -9,6 +9,7 @@ import {labels,type Language} from './i18n';
 import './style.css';
 import Home from './Home';
 import Workspace,{Account} from './Workspace';
+import {National,Workflow,Budget,Evidence,GISWorkbench,ReportBuilder,Inbox} from './Operations';
 const demoProjects:Project[]=[{id:'demo-1',owner_id:'demo',name:'Western mobility corridor',state:'Gujarat',district:'Anand',category:'Highways',area:180,stage:'Survey',deadline:null,created_at:'2026-01-01'},{id:'demo-2',owner_id:'demo',name:'Renewable energy zone',state:'Rajasthan',district:'Jodhpur',category:'Energy',area:320,stage:'Compensation',deadline:null,created_at:'2026-01-01'}];
 const demoParcels:Parcel[]=[{id:'p1',project_id:'demo-1',survey_no:'DEMO-101',area:12,latitude:22.56,longitude:72.95,status:'Verified'},{id:'p2',project_id:'demo-2',survey_no:'DEMO-202',area:24,latitude:26.29,longitude:73.02,status:'Proposed'}];
 function App(){const [language,setLanguage]=useState<Language>(()=>{const v=localStorage.getItem('nexa-language');return v==='hi'||v==='gu'?v:'en'});const tr=(s:string)=>labels[language][s]??s;useEffect(()=>{document.documentElement.lang=language;localStorage.setItem('nexa-language',language)},[language]);const [dark,setDark]=useState(()=>localStorage.getItem('nexa-theme')==='dark');
@@ -35,6 +36,13 @@ const projectSelect=<label>Project<select name="project_id" required defaultValu
 if(!ready)return <main className="landing">Loading secure session…</main>;
 if(!session&&!demo)return <Home configured={Boolean(db)} busy={busy} notice={notice} email={email} password={password} setEmail={setEmail} setPassword={setPassword} authenticate={auth} openDemo={openDemo}/>;
 return <Workspace page={page} go={go} tr={tr} dark={dark} toggleTheme={()=>setDark(!dark)} language={language} setLanguage={setLanguage} demo={demo} email={session?.user.email??''} projects={projects} parcels={parcels} entries={entries} setScope={setScope} exit={()=>{if(demo){setDemo(false);setProjects([]);setParcels([]);setEntries([]);setDocs([]);setScope('')}else{setScope('');void db?.auth.signOut()}}}><div className="toolbar"><label>Project scope<select value={scope} onChange={e=>setScope(e.target.value)}><option value="">All accessible projects</option>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label><label>Search<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search records"/></label>{!demo&&<button className="secondary" disabled={busy} onClick={()=>void refresh()}>Refresh</button>}{!demo&&(page==='Projects'||page==='Parcels'||kind||page==='Documents')&&<button onClick={()=>setShowForm(!showForm)}>{showForm?'Cancel':'＋ New record'}</button>}</div>{notice&&<p role="status" className="notice nx-toast">{notice}</p>}
+{page==='National command'&&<National {...enterpriseContext}/>}
+{page==='Workflow reviews'&&<Workflow {...enterpriseContext} docs={docs.filter(d=>ids.has(d.project_id))}/>}
+{page==='Budget monitoring'&&<Budget {...enterpriseContext}/>}
+{page==='Evidence versions'&&<Evidence {...enterpriseContext} docs={docs.filter(d=>ids.has(d.project_id))}/>}
+{page==='GIS workbench'&&<GISWorkbench {...enterpriseContext}/>}
+{page==='Report builder'&&<ReportBuilder {...enterpriseContext}/>}
+{page==='Notification centre'&&<Inbox {...enterpriseContext}/>}
 {page==='Account settings'&&<Account email={session?.user.email??''} userId={session?.user.id??''} demo={demo}/>}
 {page==='Governance'&&<Governance {...enterpriseContext}/>}
 {page==='Citizen services'&&<Citizen {...enterpriseContext}/>}

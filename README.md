@@ -41,3 +41,6 @@ A standalone responsive React landing page with original schematic parcel artwor
 
 ## v0.4 dashboard redesign
 Grouped responsive workspace navigation, compact sidebar, searchable module/project command palette (Ctrl/Cmd+K), breadcrumb headers, coordinated forest/ivory dark/light styles, account password updates and optional TOTP enrollment. TOTP enrollment is not an AAL2 enforcement policy. Additional enterprise increments are documented separately.
+
+### v0.4 operations
+Apply migration 005 after 004. Includes independent workflow review (does not advance stages), project budgets, evidence version metadata with client-side SHA-256, interactive GIS drawing and accessible overlap checks, national portfolio with audit Realtime, custom report builder, and recipient-scoped workflow inbox. These are prototype modules; not statutory approval, verified signatures, or payment instructions.
