@@ -38,3 +38,6 @@ Production builds register a service worker and web manifest for an installable 
 
 ## v0.3.1 public homepage
 A standalone responsive React landing page with original schematic parcel artwork, platform capability grid, lifecycle visualization, governance section, accessible FAQ, and integrated login/register form. The read-only demo and existing Supabase authentication handlers are preserved. The artwork is illustrative, not geographic evidence. No new dependencies or external image/font assets are required.
+
+## v0.4 dashboard redesign
+Grouped responsive workspace navigation, compact sidebar, searchable module/project command palette (Ctrl/Cmd+K), breadcrumb headers, coordinated forest/ivory dark/light styles, account password updates and optional TOTP enrollment. TOTP enrollment is not an AAL2 enforcement policy. Additional enterprise increments are documented separately.
