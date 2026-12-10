@@ -47,3 +47,6 @@ Apply migration 005 after 004. Includes independent workflow review (does not ad
 
 ### v0.4 access and field upgrade
 Apply migration 006 after 005. Existing project owners are grandfathered as approved land-acquisition officers; new project creation requires a trusted database operator to approve an eligible role in `workspace_accounts`. Role labels are not authority grants; use existing jurisdiction and membership controls separately. Google OAuth/password recovery require Auth provider and redirect configuration. Field drafts move from localStorage to IndexedDB on first access. Citizen request types and CSV acknowledgements, redacted text comparison, and missing-evidence AI mode added. Vercel security headers include CSP in report-only mode pending deployment-specific tuning. `npm test` checks source-level guardrails, not live RLS behavior.
+
+## v0.5 programme foundation
+Migration 007 adds controlled admin account designations, role workbench shortcuts, pseudonymous beneficiary shares and affected-family register, and a separate ordered 14-stage evidence checklist with independent owner approval. Bootstrap the first super_admin via trusted SQL only. Withdrawal of approval is not suspension of existing project grants. The new checklist is illustrative, not a statutory workflow or replacement for legacy stage tracking.
