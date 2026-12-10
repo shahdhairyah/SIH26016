@@ -30,3 +30,5 @@ Apply `supabase/migrations/202612110002_intelligence.sql` after the core migrati
 
 ## v0.3 roadmap implementation
 Apply `202612110003_enterprise.sql` after 001 and 002. Adds read-only national/state/district/ministry-category scope assignments, separate citizen request workflow, independently approved finance estimates and recorded reconciliation, GPS capture with local draft sync, reminder preferences and queue, redacted text AI analysis, translated navigation (English/Hindi/Gujarati), comparative MIS print-to-PDF and sandbox integration contracts. See docs/ENTERPRISE.md for provisioning, deployment and limitations. This is a prototype; government authorization, true identity verification, legal compensation calculations, payment providers, and full translation remain external or incomplete.
+
+Apply `202612110004_workers.sql` after 003 before deploying AI functions or the deadline worker. Both AI endpoints use a daily per-account quota. Deploy the deadline worker with gateway JWT verification disabled only if using the required independent high-entropy dispatch secret; keep the secret private. See docs/ENTERPRISE.md.
