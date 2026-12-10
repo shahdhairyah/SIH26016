@@ -10,9 +10,12 @@ import './style.css';
 import Home from './Home';
 import Workspace,{Account} from './Workspace';
 import {Admin,RoleDesk,Beneficiaries,Families,Acquisition} from './Programme';
+import {Collaboration,IntegrationStatus,DemoGuide} from './Collaboration';
 import {National,Workflow,Budget,Evidence,GISWorkbench,ReportBuilder,Inbox} from './Operations';
 const demoProjects:Project[]=[{id:'demo-1',owner_id:'demo',name:'Western mobility corridor',state:'Gujarat',district:'Anand',category:'Highways',area:180,stage:'Survey',deadline:null,created_at:'2026-01-01'},{id:'demo-2',owner_id:'demo',name:'Renewable energy zone',state:'Rajasthan',district:'Jodhpur',category:'Energy',area:320,stage:'Compensation',deadline:null,created_at:'2026-01-01'}];
+demoProjects.push(...[{id:'demo-3',owner_id:'demo',name:'Urban transit extension',state:'Maharashtra',district:'Pune',category:'Railways',area:96,stage:'Notification',deadline:'2027-01-15',created_at:'2026-04-02'},{id:'demo-4',owner_id:'demo',name:'Water infrastructure corridor',state:'Madhya Pradesh',district:'Indore',category:'Irrigation',area:220,stage:'Possession',deadline:'2027-02-15',created_at:'2026-05-12'}]);
 const demoParcels:Parcel[]=[{id:'p1',project_id:'demo-1',survey_no:'DEMO-101',area:12,latitude:22.56,longitude:72.95,status:'Verified'},{id:'p2',project_id:'demo-2',survey_no:'DEMO-202',area:24,latitude:26.29,longitude:73.02,status:'Proposed'}];
+demoParcels.push(...[{id:'p3',project_id:'demo-3',survey_no:'DEMO-303',area:8,latitude:18.52,longitude:73.85,status:'Verified'},{id:'p4',project_id:'demo-4',survey_no:'DEMO-404',area:19,latitude:22.72,longitude:75.86,status:'Acquired'}]);
 function App(){const [language,setLanguage]=useState<Language>(()=>{const v=localStorage.getItem('nexa-language');return v==='hi'||v==='gu'?v:'en'});const tr=(s:string)=>labels[language][s]??s;useEffect(()=>{document.documentElement.lang=language;localStorage.setItem('nexa-language',language)},[language]);const [dark,setDark]=useState(()=>localStorage.getItem('nexa-theme')==='dark');
 useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('nexa-theme',dark?'dark':'light')},[dark]);
 const [role,setRole]=useState('citizen'),[approved,setApproved]=useState(false);
@@ -41,6 +44,9 @@ const projectSelect=<label>Project<select name="project_id" required defaultValu
 if(!ready)return <main className="landing">Loading secure session…</main>;
 if(!session&&!demo)return <Home configured={Boolean(db)} busy={busy} notice={notice} email={email} password={password} setEmail={setEmail} setPassword={setPassword} authenticate={auth} openDemo={openDemo} google={google} reset={reset}/>;
 return <Workspace role={approved?role:'citizen'} page={page} go={go} tr={tr} dark={dark} toggleTheme={()=>setDark(!dark)} language={language} setLanguage={setLanguage} demo={demo} email={session?.user.email??''} projects={projects} parcels={parcels} entries={entries} setScope={setScope} exit={()=>{if(demo){setDemo(false);setProjects([]);setParcels([]);setEntries([]);setDocs([]);setScope('')}else{setScope('');void db?.auth.signOut()}}}><div className="toolbar"><label>Project scope<select value={scope} onChange={e=>setScope(e.target.value)}><option value="">All accessible projects</option>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label><label>Search<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search records"/></label>{!demo&&<button className="secondary" disabled={busy} onClick={()=>void refresh()}>Refresh</button>}{!demo&&(page==='Projects'||page==='Parcels'||kind||page==='Documents')&&<button onClick={()=>setShowForm(!showForm)}>{showForm?'Cancel':'＋ New record'}</button>}</div>{notice&&<p role="status" className="notice nx-toast">{notice}</p>}
+{page==='Project collaboration'&&<Collaboration {...enterpriseContext}/>}
+{page==='Demo guide'&&<DemoGuide demo={demo} go={go}/>}
+{page==='Integration gateway'&&<IntegrationStatus demo={demo}/>}
 {page==='Admin control'&&(approved&&role==='super_admin'?<Admin userId={enterpriseContext.userId} demo={demo}/>:<p className="nx-empty">Administrator permission required.</p>)}
 {page==='Role workbench'&&<RoleDesk role={role} approved={approved} demo={demo} go={go}/>}
 {page==='Beneficiaries'&&<Beneficiaries {...enterpriseContext}/>}

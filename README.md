@@ -50,3 +50,6 @@ Apply migration 006 after 005. Existing project owners are grandfathered as appr
 
 ## v0.5 programme foundation
 Migration 007 adds controlled admin account designations, role workbench shortcuts, pseudonymous beneficiary shares and affected-family register, and a separate ordered 14-stage evidence checklist with independent owner approval. Bootstrap the first super_admin via trusted SQL only. Withdrawal of approval is not suspension of existing project grants. The new checklist is illustrative, not a statutory workflow or replacement for legacy stage tracking.
+
+### v0.5 collaboration and demonstration
+Apply migration 008 after 007. Project tasks, assignees, priority, deadline, Kanban status and discussion threads use existing project permission checks and Realtime subscriptions. Expanded read-only synthetic portfolio and guided demo. Integration catalog reports sandbox/disabled contract modes, not provider availability.
