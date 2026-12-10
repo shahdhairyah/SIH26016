@@ -35,3 +35,6 @@ Apply `202612110004_workers.sql` after 003 before deploying AI functions or the 
 
 ### Field installation
 Production builds register a service worker and web manifest for an installable shell on supporting browsers. Only static application assets are cached, never user/API data. Capture with already-loaded parcels and local drafts works offline; reopening a cold session offline may require connectivity and is not a guaranteed full offline workflow. Use HTTPS for GPS and service workers.
+
+## v0.3.1 public homepage
+A standalone responsive React landing page with original schematic parcel artwork, platform capability grid, lifecycle visualization, governance section, accessible FAQ, and integrated login/register form. The read-only demo and existing Supabase authentication handlers are preserved. The artwork is illustrative, not geographic evidence. No new dependencies or external image/font assets are required.
