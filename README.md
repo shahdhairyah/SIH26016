@@ -44,3 +44,6 @@ Grouped responsive workspace navigation, compact sidebar, searchable module/proj
 
 ### v0.4 operations
 Apply migration 005 after 004. Includes independent workflow review (does not advance stages), project budgets, evidence version metadata with client-side SHA-256, interactive GIS drawing and accessible overlap checks, national portfolio with audit Realtime, custom report builder, and recipient-scoped workflow inbox. These are prototype modules; not statutory approval, verified signatures, or payment instructions.
+
+### v0.4 access and field upgrade
+Apply migration 006 after 005. Existing project owners are grandfathered as approved land-acquisition officers; new project creation requires a trusted database operator to approve an eligible role in `workspace_accounts`. Role labels are not authority grants; use existing jurisdiction and membership controls separately. Google OAuth/password recovery require Auth provider and redirect configuration. Field drafts move from localStorage to IndexedDB on first access. Citizen request types and CSV acknowledgements, redacted text comparison, and missing-evidence AI mode added. Vercel security headers include CSP in report-only mode pending deployment-specific tuning. `npm test` checks source-level guardrails, not live RLS behavior.
